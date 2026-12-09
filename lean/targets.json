@@ -24,6 +24,30 @@
           "value": "首项系数细化了增长率处于临界阈值时的对数计数阶。特选序列以外的计数刻画其余初值对在同一尺度上的贡献。"
         }
       },
+      "review": {
+        "boundary_cases": "Indices 1 and 2 each allow any positive value, and the companion formula starts at index 3. Equality of maximum indices qualifies, the cutoff interval is closed, and m = 3 has three distinguished winning residue classes.",
+        "correspondence": {
+          "conclusion": "The first conjunct gives the full asymptotic with the positive residue-sum coefficient. The second gives the asymptotic outside the distinguished sequence with the coefficient difference.",
+          "correspondence": "Equation (2.1) gives the value formula with initial order (b,a). The two attained maxima give the paper’s comparison through p ≤ q. Removing Dₘ counts the remaining critical integers once each.",
+          "definitions": "Sections 1–2 define the positive walks, their separate maximum indices, the tie-permitted critical set and the (1,1) values at index t+1. The target realizes each count by a filtered finite interval.",
+          "hypotheses": "The target ranges over natural m ≥ 3 and fixes m before the real cutoff tends to positive infinity. The two recurrence pairs are positive and coprime, and both initial terms are positive integers.",
+          "reviewer": "site-review-fm7nz0Zmav_QliIp0GuH-2bMcojeiXSzJ-soDS4Po00",
+          "scope": "Both requests in Question 6.2 are included for the family Tₘ, with explicit formulas from the later formal proof. The general classification and distinguished-value implication are posed separately in §6.",
+          "source_statement": "Question 6.2 on p. 12 asks if the entire critical count at fixed m ≥ 3 has a positive logarithmic leading coefficient, what it is, and what the non-distinguished seeds contribute."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own recurrence and sets. The paper supplies the definitions and distinguished count. The fixed TrureTuring result supplies the explicit residue formula and stronger error estimates.",
+        "domains": "Indices, the parameter and counted values use natural numbers. Initial terms and recurrence coefficients are positive integers, and residue arithmetic uses integers. The cutoffs and leading coefficients are real, with natural logarithms.",
+        "evidence": {
+          "audit_sha256": "74cd4583bc93e26c7d87c25419dab77b1796686b270db201606a0ee1eec6d531",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6f9e457e699a3f35b5f2955c7bcb2ede0d33890e071bcb99fc4bde6052194f57"
+        },
+        "nonvacuity": "Each positive integer has a finite attained maximum for each pair. Critical distinguished values are infinite for every permitted m and provide a positive logarithmic contribution.",
+        "preparer": "site-publication-bbfdd8050e5158af78283f162753bd7920b57531",
+        "reviewer": "site-review-fm7nz0Zmav_QliIp0GuH-2bMcojeiXSzJ-soDS4Po00",
+        "source_sha256": "c6e59389dc4d585baeb2007190314a4f8817e21e3a1d0c86ed70621d9a249457",
+        "target_digest": "2e2b86401f8284cf48c182d07fbfaca09226244839c64934e571fa8da3123d38"
+      },
       "source": {
         "authors": [
           "Mohsen Aliabadi"
@@ -34,7 +58,7 @@
         "revision": "bbfdd8050e5158af78283f162753bd7920b57531",
         "sha256": "c6e59389dc4d585baeb2007190314a4f8817e21e3a1d0c86ed70621d9a249457"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e2b86401f8284cf48c182d07fbfaca09226244839c64934e571fa8da3123d38"
     }
   }
