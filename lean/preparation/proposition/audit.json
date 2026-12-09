@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Placing n as the specified first or second term and choosing the other term as 1 realizes any positive n at that index. At k = 3 the formula is αa + βb.",
+      "clause": "walk-attainment",
+      "conclusion": "The later-index branch asserts existence of the positive representation (2.1). At index 1 or 2 the initial-index branch permits every positive n.",
+      "definitions": "The Lean companion begins at g₀ = 0 and g₁ = 1, hence g₂ = α. With initial order (b,a), equation (2.1) gives a gₜ + β b gₜ₋₁ at k = t + 1.",
+      "dependencies": "The companion expansion follows from equation (1.1) by induction and is stated in equation (2.1) for indices k ≥ 3.",
+      "hypotheses": "The witnesses a,b are integers with strict positivity tests. The companion formula is used at t ≥ 2, and the target instantiates the recurrence at positive coefficient pairs.",
+      "nonvacuity": "For every positive n, selecting an initial term equal to n supplies an occurrence. Positive coefficients preserve positivity at all later indices.",
+      "quantifiers": "For each coefficient pair, index k and value n, later attainment ranges over all ordered positive integer seeds a,b. The witnesses may depend on k and n.",
+      "scope_and_credit": "Aliabadi defines the walk in §1 on p. 1 and gives the representation in §2 on p. 3. The helper is applied at the two coefficient pairs of Tₘ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality p = q gives membership. Zero fails attainment for these positive pairs and the counting window starts at 1. The first included parameter is m = 3.",
+      "clause": "slow-length-and-critical-set",
+      "conclusion": "For positive n, p ≤ q holds precisely when Qₘ attains the largest slow length among the two members of Tₘ, including ties.",
+      "definitions": "maxIndex combines attainment with an upper bound for all attainable indices. The integer pairs are Qₘ = (m²−1,m²) for q and Pₘ = (m−1,m) for p.",
+      "dependencies": "Both maxima depend on the two branches of attains. Equation (1.2) gives the two-element family, reducing the comparison with all its members to p ≤ q.",
+      "hypotheses": "The outer hypothesis m ≥ 3 ensures both pairs are positive and coprime, since the entries are consecutive integers. Initial terms may be chosen independently for the two maxima.",
+      "nonvacuity": "Every positive n occurs at index 2. Each walk increases by at least one at each step after index 2, so an occurrence at k ≥ 2 has k ≤ n + 1. The attained maxima therefore exist.",
+      "quantifiers": "For each m in the family and each n, the definition takes separate natural indices q and p, each of which bounds every index attainable for its own pair.",
+      "scope_and_credit": "Aliabadi defines I_T and permits ties in §1, pp. 1–2. The result compares the two members of Tₘ from (1.2), while Problem 6.1 concerns arbitrary finite T.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 2 the walk index is 3. For m = 3, t ≡ 3 modulo 4 still produces distinguished values, which are outside the critical intersection by Theorem 1.1.",
+      "clause": "distinguished-values",
+      "conclusion": "distinguishedValues collects all (1,1) values at the indicated indices. Such a value is a critical distinguished value precisely when it also lies in criticalSet.",
+      "definitions": "With a = b = 1, value for Qₘ gives gₜ + m²gₜ₋₁, which is Aliabadi’s Nₘ,ₜ. Its positive integer value is cast to a natural number.",
+      "dependencies": "The definition uses the companion-based value with fixed seeds. Positivity of the value ensures that Int.toNat preserves its numerical value.",
+      "hypotheses": "When m ≥ 3 the two Qₘ coefficients are positive. At t ≥ 2 the companion terms have positive indices, giving a positive integer value.",
+      "nonvacuity": "At t = 2 the distinguished value is 2m² − 1. Theorem 1.1 gives a critical occurrence there and infinitely many critical distinguished values for every m ≥ 3.",
+      "quantifiers": "Membership in Dₘ ranges over natural t ≥ 2 with the initial terms fixed to (1,1) and the walk index equal to t + 1.",
+      "scope_and_credit": "The distinguished sequence and its first index are defined by Aliabadi in §1, p. 2. Theorem 1.1 determines when its values are critical in Tₘ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The window is empty when x < 1. An integer endpoint at least 1 is included, and the count stays constant between successive integers.",
+      "clause": "counting-window",
+      "conclusion": "The two windows count Iₘ ∩ [1,x] and (Iₘ \\ Dₘ) ∩ [1,x], with an inclusive real cutoff and distinct values.",
+      "definitions": "Finset.Icc uses lower endpoint 1 and upper endpoint the natural floor of x. The membership filter and Finset.card count each retained number once.",
+      "dependencies": "The natural floor, closed finite interval and cardinality implement the integer count. Casting the cardinality into ℝ lets the target subtract the logarithmic leading term.",
+      "hypotheses": "The cutoff has type ℝ and the values belong to Set ℕ. For positive n the bound by the natural floor holds exactly when n ≤ x.",
+      "nonvacuity": "For x ≥ 1 the integer 1 meets the interval test. Both walks attain it at index 2, and all their terms at indices at least 3 exceed it, so it is critical.",
+      "quantifiers": "For each real cutoff x and natural-number set S, membership ranges over each positive natural n in S with n ≤ x in the real order.",
+      "scope_and_credit": "This realizes the intersection with [1,x] in Question 6.2. Multiple seed representations of one integer give a single member of the window.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints c = 2 and c = m²+1 are included. Equality satisfies the residue test. A zero residue fails it because the right-hand side is positive.",
+      "clause": "explicit-critical-coefficient",
+      "conclusion": "The indicator accepts m times the residue at least c(m+1)². A qualifying sum contributes c−1 ordered seeds, and the real total over the four classes is divided by 8 log m.",
+      "definitions": "The integer vector gives K₀, K₁, K₂ and K₃ in order. Integer remainder with positive modulus m(m²+1) gives the least nonnegative residue of Kᵣc.",
+      "dependencies": "The expressions agree with the fixed CriticalSet.lean lines 241–259 and 418–420. Aliabadi’s Theorem 1.2 gives the seed bound and the TrureTuring proof gives the stable residue test.",
+      "hypotheses": "For m ≥ 3 the modulus and real log m are positive. The least possible sum of two positive seeds is 2, and the multipliers may be negative integers.",
+      "nonvacuity": "The c = 2 term is the seed (1,1), whose critical residue classes contribute positive weight for every m ≥ 3, as reflected in the fixed coefficient positivity result.",
+      "quantifiers": "At fixed m the outer sum runs over r in Fin 4. For each r the inner sum runs over all natural seed totals c from 2 through m²+1.",
+      "scope_and_credit": "Aliabadi asks to determine the full leading coefficient in Question 6.2. The residue formula and its identification as that coefficient come from the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes m = 3 and every larger integer parameter. The limit holds with m fixed, so the error bound may depend on m.",
+      "clause": "positive-full-asymptotic",
+      "conclusion": "The first conjunct asserts that the specific residue-sum coefficient is positive and that the error of the associated full critical count is little-o of log x.",
+      "definitions": "The error subtracts C times the natural logarithm from the real full-window cardinality. Equality C = criticalCoefficient m specifies the requested constant.",
+      "dependencies": "The count uses window and criticalSet, and the coefficient uses the finite residue weights. The first conjunct of the fixed theorem gives the corresponding little-o estimate.",
+      "hypotheses": "The parameter restriction is m ≥ 3. At the real atTop filter, x eventually exceeds 1 and its logarithm is positive and diverges.",
+      "nonvacuity": "The paper gives a positive logarithmic lower contribution from distinct critical distinguished values at each permitted m. The target explicitly demands positivity of C.",
+      "quantifiers": "Every natural m ≥ 3 gets an existential real C for that fixed m. The limit then ranges over real cutoffs x tending to positive infinity.",
+      "scope_and_credit": "Aliabadi establishes logarithmic order in (1.5) and asks for the leading coefficient in §6. TrureTuring’s criticalSet_counts gives the positive full leading term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The omitted class at m = 3 is t ≡ 3 modulo 4. For m ≥ 4 the formula equals the 1/(2 log m) seen in Corollary 5.2.",
+      "clause": "distinguished-coefficient",
+      "conclusion": "The frozen coefficient is 3/(8 log 3) for m = 3 and 4/(8 log m) for m ≥ 4, used in the coefficient of the count outside Dₘ.",
+      "definitions": "distinguishedWeight is 3 at m = 3 and 4 otherwise. After casting to ℝ and dividing by 8 log m this gives the coefficient of the critical intersection with Dₘ.",
+      "dependencies": "Theorem 1.1, equation (5.1) and the proof of Corollary 5.2 supply the distinguished count. The fixed theorem states the bounded-error estimate for the intersection.",
+      "hypotheses": "Theorem 1.1 gives three critical residue classes for m = 3 and all t ≥ 2 for m ≥ 4. Corollary 5.2 uses strict increase of the sequence to count distinct values.",
+      "nonvacuity": "The retained classes contain infinitely many indices with distinct positive values. The logarithmic denominator and the distinguished coefficient are positive for m ≥ 3.",
+      "quantifiers": "For every permitted m the distinguished coefficient uses the case m = 3 or m ≥ 4, with m held fixed in the cutoff asymptotic.",
+      "scope_and_credit": "Aliabadi classifies the distinguished indices and derives the leading contributions. TrureTuring states the bounded-error estimate for the distinguished critical count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A critical value in Dₘ is removed even if another seed represents it. The target permits a zero leading coefficient for this remaining count.",
+      "clause": "remaining-critical-values",
+      "conclusion": "The remaining count has coefficient Cₘ minus the distinguished coefficient, with error little-o of log x. This specifies the contribution asked for in the second part of Question 6.2.",
+      "definitions": "The set difference retains critical values absent from the (1,1) sequence. otherCoefficient subtracts the distinguished coefficient from the full coefficient in ℝ.",
+      "dependencies": "The error uses the same real window and the previously defined coefficient difference. The fixed theorem gives a bounded error for this count, which is little-o of log x at positive infinity.",
+      "hypotheses": "Both counts use the same family and maximum-index comparison. The second count uses the prescribed interpretation of the contribution as distinct critical values outside Dₘ.",
+      "nonvacuity": "The estimate covers the entire set difference at each admissible m. The fixed proof’s injectivity on stable winning seeds makes the distinct-value count capture their contribution at logarithmic scale.",
+      "quantifiers": "The second conjunct is required for every m ≥ 3 under the same outer quantifier. Its real cutoff tends to positive infinity with m fixed.",
+      "scope_and_credit": "Aliabadi poses the contribution question on p. 12. TrureTuring proves the difference estimate using distinct values represented by stable winning seeds.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f9e457e699a3f35b5f2955c7bcb2ede0d33890e071bcb99fc4bde6052194f57",
+  "repository": "lean4human/L4H-20261209-145601-3378-AliabadiSlowRecurrenceAsymptoticConstants",
+  "reviewer_operation": "site-review-fm7nz0Zmav_QliIp0GuH-2bMcojeiXSzJ-soDS4Po00",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review follows Aliabadi’s arXiv:2611.05424v1 Question 6.2 on p. 12 through equations (1.1)–(1.2), the tie convention and distinguished values on pp. 1–2, the positive representation (2.1) on p. 3, and the distinguished count on p. 11. The target includes the positive full leading coefficient at fixed m ≥ 3 and the contribution outside the distinguished sequence. It specifies the requested coefficient by the later TrureTuring residue formula. The eight anchored clauses cover the underlying definitions, both count obligations and all parts of the coefficient formulas.",
+  "source_digest": "c6e59389dc4d585baeb2007190314a4f8817e21e3a1d0c86ed70621d9a249457",
+  "target_id": "proposition"
+}
