@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a recurrence pair \\((\\alpha,\\beta)\\), a walk starts from two arbitrary positive integers and satisfies \\(w_{k+2}=\\alpha w_{k+1}+\\beta w_k\\) for \\(k\\ge1\\).",
+      "id": "walk-attainment",
+      "lean_fragment": "def AliabadiSlowRecurrences.companion (α β : ℤ) : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | k + 2 => α * AliabadiSlowRecurrences.companion α β (k + 1) +\n      β * AliabadiSlowRecurrences.companion α β k\n\n/-- The term at index t + 1 of the walk starting with b, a, for t ≥ 2. -/\ndef AliabadiSlowRecurrences.value (α β : ℤ) (t : ℕ) (a b : ℤ) : ℤ :=\n  a * AliabadiSlowRecurrences.companion α β t +\n    β * b * AliabadiSlowRecurrences.companion α β (t - 1)\n\n/-- At indices 1 and 2 any positive integer is attainable. At later\nindices the positive initial terms give the representations in equation (2.1). -/\ndef AliabadiSlowRecurrences.attains (α β : ℤ) (k : ℕ) (n : ℤ) : Prop :=\n  ((k = 1 ∨ k = 2) ∧ 0 < n) ∨\n    ∃ t : ℕ, 2 ≤ t ∧ k = t + 1 ∧\n      ∃ a b : ℤ, 0 < a ∧ 0 < b ∧ AliabadiSlowRecurrences.value α β t a b = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed integer \\(m\\ge3\\), let \\(P_m=(m-1,m)\\), \\(Q_m=(m^2-1,m^2)\\) and \\(T_m=\\{P_m,Q_m\\}\\). For a recurrence pair \\((\\alpha,\\beta)\\), a walk starts from two arbitrary positive integers and satisfies \\(w_{k+2}=\\alpha w_{k+1}+\\beta w_k\\) for \\(k\\ge1\\). Write \\(s_{\\alpha,\\beta}(n)\\) for the largest index at which \\(n\\) appears in any such walk. The critical set \\(I_m=I_{T_m}(Q_m)\\) consists of the positive integers \\(n\\) such that \\(s_{Q_m}(n)\\ge s_{P_m}(n)\\).",
+      "id": "slow-length-and-critical-set",
+      "lean_fragment": "def AliabadiSlowRecurrences.maxIndex (α β n : ℤ) (k : ℕ) : Prop :=\n  AliabadiSlowRecurrences.attains α β k n ∧\n    ∀ j : ℕ, AliabadiSlowRecurrences.attains α β j n → j ≤ k\n\n/-- Critical values for Qₘ in the two-pair family, including ties with Pₘ. -/\ndef AliabadiSlowRecurrences.criticalSet (m : ℕ) : Set ℕ :=\n  {n | ∃ q p : ℕ,\n    AliabadiSlowRecurrences.maxIndex ((m : ℤ) ^ 2 - 1) ((m : ℤ) ^ 2) (n : ℤ) q ∧\n    AliabadiSlowRecurrences.maxIndex ((m : ℤ) - 1) (m : ℤ) (n : ℤ) p ∧ p ≤ q}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(D_m\\) be the set of values at indices \\(t+1\\), \\(t\\ge2\\), in the \\(Q_m\\)-walk starting from \\((1,1)\\).",
+      "id": "distinguished-values",
+      "lean_fragment": "def AliabadiSlowRecurrences.distinguishedValues (m : ℕ) : Set ℕ :=\n  {n | ∃ t ≥ 2,\n    (AliabadiSlowRecurrences.value ((m : ℤ) ^ 2 - 1) ((m : ℤ) ^ 2) t 1 1).toNat = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Counts are of distinct positive integers up to the real cutoff \\(x\\).",
+      "id": "counting-window",
+      "lean_fragment": "noncomputable def AliabadiSlowRecurrences.window (S : Set ℕ) (x : ℝ) : Finset ℕ :=\n  (Finset.Icc 1 ⌊x⌋₊).filter (· ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formal target specifies the proposed constants as follows. Put \\(D=m^2+1\\) and \\(M=mD\\), with residues taken in \\(\\{0,\\ldots,M-1\\}\\).\n\\[\n(K_0,K_1,K_2,K_3)=((m+1)(1-m^2),\\,1-m^2,\\,D,\\,(m+1)^2),\n\\qquad\nW_r(m)=\\sum_{c=2}^{D}(c-1)\\mathbf{1}_{\\{m(K_rc\\bmod M)\\ge c(m+1)^2\\}}.\n\\]\n\\[\nC_m=\\frac{\\sum_{r=0}^3 W_r(m)}{8\\log m}, \\qquad\nC_m^{\\mathrm{dist}}=\n\\begin{cases}\n\\frac{3}{8\\log 3},&m=3,\\\\[2pt]\n\\frac{4}{8\\log m},&m\\ge4.\n\\end{cases}\n\\]",
+      "id": "explicit-critical-coefficient",
+      "lean_fragment": "def AliabadiSlowRecurrences.residueMultiplier (m : ℤ) (r : Fin 4) : ℤ :=\n  ![(m + 1) * (1 - m ^ 2), 1 - m ^ 2, m ^ 2 + 1, (m + 1) ^ 2] r\n\ndef AliabadiSlowRecurrences.wins (m : ℕ) (r : Fin 4) (c : ℕ) : Prop :=\n  let z : ℤ := m\n  z * (AliabadiSlowRecurrences.residueMultiplier z r * c % (z * (z ^ 2 + 1))) ≥\n    (c : ℤ) * (z + 1) ^ 2\n\nlocal instance (m : ℕ) (r : Fin 4) (c : ℕ) :\n    Decidable (AliabadiSlowRecurrences.wins m r c) := by\n  unfold AliabadiSlowRecurrences.wins\n  infer_instance\n\n/-- Each qualifying sum c contributes c - 1 ordered positive initial pairs. -/\ndef AliabadiSlowRecurrences.winnerWeight (m : ℕ) (r : Fin 4) : ℕ :=\n  ∑ c ∈ Finset.Icc 2 (m ^ 2 + 1), if AliabadiSlowRecurrences.wins m r c then c - 1 else 0\n\nnoncomputable def AliabadiSlowRecurrences.criticalCoefficient (m : ℕ) : ℝ :=\n  ((∑ r, AliabadiSlowRecurrences.winnerWeight m r : ℕ) : ℝ) / (8 * Real.log m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does \\(|I_m\\cap[1,x]|=C_m\\log x+o(\\log x)\\) hold with \\(C_m>0\\) as \\(x\\to+\\infty\\)?",
+      "id": "positive-full-asymptotic",
+      "lean_fragment": "  ∀ m : ℕ, 3 ≤ m →\n    (∃ C : ℝ, C = criticalCoefficient m ∧ 0 < C ∧\n      (fun x => ((window (criticalSet m) x).card : ℝ) - C * Real.log x)\n        =o[atTop] Real.log) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\nC_m=\\frac{\\sum_{r=0}^3 W_r(m)}{8\\log m}, \\qquad\nC_m^{\\mathrm{dist}}=\n\\begin{cases}\n\\frac{3}{8\\log 3},&m=3,\\\\[2pt]\n\\frac{4}{8\\log m},&m\\ge4.\n\\end{cases}\n\\]",
+      "id": "distinguished-coefficient",
+      "lean_fragment": "def AliabadiSlowRecurrences.distinguishedWeight (m : ℕ) : ℕ := if m = 3 then 3 else 4\n\nnoncomputable def AliabadiSlowRecurrences.distinguishedCoefficient (m : ℕ) : ℝ :=\n  (AliabadiSlowRecurrences.distinguishedWeight m : ℝ) / (8 * Real.log m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In addition to the full count, the target asks for \\(|(I_m\\setminus D_m)\\cap[1,x]|=(C_m-C_m^{\\mathrm{dist}})\\log x+o(\\log x)\\).",
+      "id": "remaining-critical-values",
+      "lean_fragment": "noncomputable def AliabadiSlowRecurrences.otherCoefficient (m : ℕ) : ℝ :=\n  AliabadiSlowRecurrences.criticalCoefficient m -\n    AliabadiSlowRecurrences.distinguishedCoefficient m\n\nopen AliabadiSlowRecurrences\n\n/-- Aliabadi's Question 6.2, including the explicit coefficient and the\ncontribution from critical values outside the distinguished sequence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 3 ≤ m →\n    (∃ C : ℝ, C = criticalCoefficient m ∧ 0 < C ∧\n      (fun x => ((window (criticalSet m) x).card : ℝ) - C * Real.log x)\n        =o[atTop] Real.log) ∧\n    (fun x => ((window (criticalSet m \\ distinguishedValues m) x).card : ℝ) -\n      otherCoefficient m * Real.log x) =o[atTop] Real.log",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bbfdd8050e5158af78283f162753bd7920b57531",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies a positive explicit leading coefficient for the full tie-permitted critical set and the coefficient difference for critical values outside the distinguished sequence.",
+      "credit": "Mohsen Aliabadi posed Question 6.2 in arXiv:2611.05424v1, §6, p. 12, after proving logarithmic order and deriving the distinguished contribution. TrureTuring contributors give the complete residue formula and bounded-error counts in the fixed AliabadiQ62.criticalSet_counts.",
+      "motivation": "The recurrence Qₘ sits at the square-growth threshold. Its critical count has logarithmic order for fixed m ≥ 3, raising the questions of the leading constant and the contribution of the other initial pairs.",
+      "statement": "For each fixed integer \\(m\\ge3\\), let \\(P_m=(m-1,m)\\), \\(Q_m=(m^2-1,m^2)\\) and \\(T_m=\\{P_m,Q_m\\}\\). For a recurrence pair \\((\\alpha,\\beta)\\), a walk starts from two arbitrary positive integers and satisfies \\(w_{k+2}=\\alpha w_{k+1}+\\beta w_k\\) for \\(k\\ge1\\). Write \\(s_{\\alpha,\\beta}(n)\\) for the largest index at which \\(n\\) appears in any such walk. The critical set \\(I_m=I_{T_m}(Q_m)\\) consists of the positive integers \\(n\\) such that \\(s_{Q_m}(n)\\ge s_{P_m}(n)\\). Let \\(D_m\\) be the set of values at indices \\(t+1\\), \\(t\\ge2\\), in the \\(Q_m\\)-walk starting from \\((1,1)\\).\n\nDoes \\(|I_m\\cap[1,x]|=C_m\\log x+o(\\log x)\\) hold with \\(C_m>0\\) as \\(x\\to+\\infty\\)? If so, determine \\(C_m\\) and describe the contribution of the non-distinguished initial pairs.\n\nThe formal target specifies the proposed constants as follows. Put \\(D=m^2+1\\) and \\(M=mD\\), with residues taken in \\(\\{0,\\ldots,M-1\\}\\).\n\\[\n(K_0,K_1,K_2,K_3)=((m+1)(1-m^2),\\,1-m^2,\\,D,\\,(m+1)^2),\n\\qquad\nW_r(m)=\\sum_{c=2}^{D}(c-1)\\mathbf{1}_{\\{m(K_rc\\bmod M)\\ge c(m+1)^2\\}}.\n\\]\n\\[\nC_m=\\frac{\\sum_{r=0}^3 W_r(m)}{8\\log m}, \\qquad\nC_m^{\\mathrm{dist}}=\n\\begin{cases}\n\\frac{3}{8\\log 3},&m=3,\\\\[2pt]\n\\frac{4}{8\\log m},&m\\ge4.\n\\end{cases}\n\\]\nIn addition to the full count, the target asks for \\(|(I_m\\setminus D_m)\\cap[1,x]|=(C_m-C_m^{\\mathrm{dist}})\\log x+o(\\log x)\\).",
+      "title": "Asymptotic constants for slow recurrences (Aliabadi, Question 6.2)"
+    },
+    "zh": {
+      "contribution": "冻结命题给出全体临界值的正首项系数的候选公式，并以全体系数减去特选临界值系数来刻画特选序列之外的临界值计数。临界性判定允许两个递推的最大下标并列。",
+      "credit": "Mohsen Aliabadi 在 arXiv:2611.05424v1 第 6 节第 12 页提出问题 6.2，并在前文证明对数计数阶、计算特选值贡献。TrureTuring 贡献者在固定声明 AliabadiQ62.criticalSet_counts 中给出全体系数和有界误差计数。",
+      "motivation": "递推对 Qₘ 的增长率恰好等于临界阈值。对固定的 m ≥ 3，论文给出了临界集的对数计数阶，并追问全体临界值的首项系数以及其余初值对的贡献。",
+      "statement": "对每个固定的整数 \\(m\\ge3\\)，令 \\(P_m=(m-1,m)\\)、\\(Q_m=(m^2-1,m^2)\\) 及 \\(T_m=\\{P_m,Q_m\\}\\)。给定递推系数对 \\((\\alpha,\\beta)\\)，从任意两个正整数出发，按 \\(w_{k+2}=\\alpha w_{k+1}+\\beta w_k\\)（\\(k\\ge1\\)）生成序列。记 \\(s_{\\alpha,\\beta}(n)\\) 为 \\(n\\) 在这类序列中能出现的最大下标。临界集 \\(I_m=I_{T_m}(Q_m)\\) 由满足 \\(s_{Q_m}(n)\\ge s_{P_m}(n)\\) 的正整数 \\(n\\) 组成。记 \\(D_m\\) 为以 \\((1,1)\\) 为初值的 \\(Q_m\\) 序列在下标 \\(t+1\\)（\\(t\\ge2\\)）处取到的所有值。\n\n当 \\(x\\to+\\infty\\) 时，是否存在 \\(C_m>0\\)，使得 \\(|I_m\\cap[1,x]|=C_m\\log x+o(\\log x)\\)？若存在，求 \\(C_m\\)，并描述非特选初值对的贡献。\n\n形式化目标采用如下候选系数。令 \\(D=m^2+1\\)、\\(M=mD\\)，余数取自 \\(\\{0,\\ldots,M-1\\}\\)。\n\\[\n(K_0,K_1,K_2,K_3)=((m+1)(1-m^2),\\,1-m^2,\\,D,\\,(m+1)^2),\n\\qquad\nW_r(m)=\\sum_{c=2}^{D}(c-1)\\mathbf{1}_{\\{m(K_rc\\bmod M)\\ge c(m+1)^2\\}}.\n\\]\n\\[\nC_m=\\frac{\\sum_{r=0}^3 W_r(m)}{8\\log m}, \\qquad\nC_m^{\\mathrm{dist}}=\n\\begin{cases}\n\\frac{3}{8\\log 3},&m=3,\\\\[2pt]\n\\frac{4}{8\\log m},&m\\ge4.\n\\end{cases}\n\\]\n形式化目标还要求 \\(|(I_m\\setminus D_m)\\cap[1,x]|=(C_m-C_m^{\\mathrm{dist}})\\log x+o(\\log x)\\)。",
+      "title": "慢递推的渐近常数（Aliabadi，问题 6.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145601-3378-AliabadiSlowRecurrenceAsymptoticConstants",
+  "review_scope": {
+    "boundary_cases": "Indices 1 and 2 each allow any positive value, and the companion formula starts at index 3. Equality of maximum indices qualifies, the cutoff interval is closed, and m = 3 has three distinguished winning residue classes.",
+    "correspondence": {
+      "conclusion": "The first conjunct gives the full asymptotic with the positive residue-sum coefficient. The second gives the asymptotic outside the distinguished sequence with the coefficient difference.",
+      "correspondence": "Equation (2.1) gives the value formula with initial order (b,a). The two attained maxima give the paper’s comparison through p ≤ q. Removing Dₘ counts the remaining critical integers once each.",
+      "definitions": "Sections 1–2 define the positive walks, their separate maximum indices, the tie-permitted critical set and the (1,1) values at index t+1. The target realizes each count by a filtered finite interval.",
+      "hypotheses": "The target ranges over natural m ≥ 3 and fixes m before the real cutoff tends to positive infinity. The two recurrence pairs are positive and coprime, and both initial terms are positive integers.",
+      "reviewer": "site-review-fm7nz0Zmav_QliIp0GuH-2bMcojeiXSzJ-soDS4Po00",
+      "scope": "Both requests in Question 6.2 are included for the family Tₘ, with explicit formulas from the later formal proof. The general classification and distinguished-value implication are posed separately in §6.",
+      "source_statement": "Question 6.2 on p. 12 asks if the entire critical count at fixed m ≥ 3 has a positive logarithmic leading coefficient, what it is, and what the non-distinguished seeds contribute."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own recurrence and sets. The paper supplies the definitions and distinguished count. The fixed TrureTuring result supplies the explicit residue formula and stronger error estimates.",
+    "domains": "Indices, the parameter and counted values use natural numbers. Initial terms and recurrence coefficients are positive integers, and residue arithmetic uses integers. The cutoffs and leading coefficients are real, with natural logarithms.",
+    "nonvacuity": "Each positive integer has a finite attained maximum for each pair. Critical distinguished values are infinite for every permitted m and provide a positive logarithmic contribution.",
+    "preparer": "site-publication-bbfdd8050e5158af78283f162753bd7920b57531",
+    "reviewer": "site-review-fm7nz0Zmav_QliIp0GuH-2bMcojeiXSzJ-soDS4Po00",
+    "source_sha256": "c6e59389dc4d585baeb2007190314a4f8817e21e3a1d0c86ed70621d9a249457",
+    "target_digest": "2e2b86401f8284cf48c182d07fbfaca09226244839c64934e571fa8da3123d38"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Aliabadi"
+    ],
+    "locator": "arXiv:2611.05424v1, §6, Question 6.2 (Asymptotic constants), printed p. 12 (PDF p. 12). This records both the full leading coefficient and the contribution from non-distinguished initial pairs.",
+    "path": "README.md",
+    "prior_credit": "Aliabadi proved the logarithmic order in Theorem 1.3 and bounded the distinguished contribution in Corollary 5.2. The TrureTuring contributors give the full leading coefficient and separate the distinguished and remaining counts with bounded errors in AliabadiQ62.criticalSet_counts.",
+    "revision": "bbfdd8050e5158af78283f162753bd7920b57531",
+    "sha256": "c6e59389dc4d585baeb2007190314a4f8817e21e3a1d0c86ed70621d9a249457"
+  },
+  "source_digest": "c6e59389dc4d585baeb2007190314a4f8817e21e3a1d0c86ed70621d9a249457",
+  "sources": {
+    "README.md": {
+      "sha256": "c6e59389dc4d585baeb2007190314a4f8817e21e3a1d0c86ed70621d9a249457"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Analysis.Asymptotics.Lemmas\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Algebra.Order.Floor.Ring\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Order.Interval.Finset.Nat\n\nopen Filter Asymptotics\nopen scoped BigOperators Classical\n\n/-- The companion sequence, indexed by g₀ = 0 and g₁ = 1. -/\ndef AliabadiSlowRecurrences.companion (α β : ℤ) : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | k + 2 => α * AliabadiSlowRecurrences.companion α β (k + 1) +\n      β * AliabadiSlowRecurrences.companion α β k\n\n/-- The term at index t + 1 of the walk starting with b, a, for t ≥ 2. -/\ndef AliabadiSlowRecurrences.value (α β : ℤ) (t : ℕ) (a b : ℤ) : ℤ :=\n  a * AliabadiSlowRecurrences.companion α β t +\n    β * b * AliabadiSlowRecurrences.companion α β (t - 1)\n\n/-- At indices 1 and 2 any positive integer is attainable. At later\nindices the positive initial terms give the representations in equation (2.1). -/\ndef AliabadiSlowRecurrences.attains (α β : ℤ) (k : ℕ) (n : ℤ) : Prop :=\n  ((k = 1 ∨ k = 2) ∧ 0 < n) ∨\n    ∃ t : ℕ, 2 ≤ t ∧ k = t + 1 ∧\n      ∃ a b : ℤ, 0 < a ∧ 0 < b ∧ AliabadiSlowRecurrences.value α β t a b = n\n\ndef AliabadiSlowRecurrences.maxIndex (α β n : ℤ) (k : ℕ) : Prop :=\n  AliabadiSlowRecurrences.attains α β k n ∧\n    ∀ j : ℕ, AliabadiSlowRecurrences.attains α β j n → j ≤ k\n\n/-- Critical values for Qₘ in the two-pair family, including ties with Pₘ. -/\ndef AliabadiSlowRecurrences.criticalSet (m : ℕ) : Set ℕ :=\n  {n | ∃ q p : ℕ,\n    AliabadiSlowRecurrences.maxIndex ((m : ℤ) ^ 2 - 1) ((m : ℤ) ^ 2) (n : ℤ) q ∧\n    AliabadiSlowRecurrences.maxIndex ((m : ℤ) - 1) (m : ℤ) (n : ℤ) p ∧ p ≤ q}\n\n/-- The values at indices t + 1, t ≥ 2, in the Qₘ-walk starting with 1, 1. -/\ndef AliabadiSlowRecurrences.distinguishedValues (m : ℕ) : Set ℕ :=\n  {n | ∃ t ≥ 2,\n    (AliabadiSlowRecurrences.value ((m : ℤ) ^ 2 - 1) ((m : ℤ) ^ 2) t 1 1).toNat = n}\n\n/-- Distinct positive integers in a set up to a real cutoff. -/\nnoncomputable def AliabadiSlowRecurrences.window (S : Set ℕ) (x : ℝ) : Finset ℕ :=\n  (Finset.Icc 1 ⌊x⌋₊).filter (· ∈ S)\n\ndef AliabadiSlowRecurrences.residueMultiplier (m : ℤ) (r : Fin 4) : ℤ :=\n  ![(m + 1) * (1 - m ^ 2), 1 - m ^ 2, m ^ 2 + 1, (m + 1) ^ 2] r\n\ndef AliabadiSlowRecurrences.wins (m : ℕ) (r : Fin 4) (c : ℕ) : Prop :=\n  let z : ℤ := m\n  z * (AliabadiSlowRecurrences.residueMultiplier z r * c % (z * (z ^ 2 + 1))) ≥\n    (c : ℤ) * (z + 1) ^ 2\n\nlocal instance (m : ℕ) (r : Fin 4) (c : ℕ) :\n    Decidable (AliabadiSlowRecurrences.wins m r c) := by\n  unfold AliabadiSlowRecurrences.wins\n  infer_instance\n\n/-- Each qualifying sum c contributes c - 1 ordered positive initial pairs. -/\ndef AliabadiSlowRecurrences.winnerWeight (m : ℕ) (r : Fin 4) : ℕ :=\n  ∑ c ∈ Finset.Icc 2 (m ^ 2 + 1), if AliabadiSlowRecurrences.wins m r c then c - 1 else 0\n\nnoncomputable def AliabadiSlowRecurrences.criticalCoefficient (m : ℕ) : ℝ :=\n  ((∑ r, AliabadiSlowRecurrences.winnerWeight m r : ℕ) : ℝ) / (8 * Real.log m)\n\ndef AliabadiSlowRecurrences.distinguishedWeight (m : ℕ) : ℕ := if m = 3 then 3 else 4\n\nnoncomputable def AliabadiSlowRecurrences.distinguishedCoefficient (m : ℕ) : ℝ :=\n  (AliabadiSlowRecurrences.distinguishedWeight m : ℝ) / (8 * Real.log m)\n\nnoncomputable def AliabadiSlowRecurrences.otherCoefficient (m : ℕ) : ℝ :=\n  AliabadiSlowRecurrences.criticalCoefficient m -\n    AliabadiSlowRecurrences.distinguishedCoefficient m\n\nopen AliabadiSlowRecurrences\n\n/-- Aliabadi's Question 6.2, including the explicit coefficient and the\ncontribution from critical values outside the distinguished sequence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 3 ≤ m →\n    (∃ C : ℝ, C = criticalCoefficient m ∧ 0 < C ∧\n      (fun x => ((window (criticalSet m) x).card : ℝ) - C * Real.log x)\n        =o[atTop] Real.log) ∧\n    (fun x => ((window (criticalSet m \\ distinguishedValues m) x).card : ℝ) -\n      otherCoefficient m * Real.log x) =o[atTop] Real.log\n",
+    "state": "preparing",
+    "target_digest": "2e2b86401f8284cf48c182d07fbfaca09226244839c64934e571fa8da3123d38"
+  },
+  "target_id": "proposition"
+}
