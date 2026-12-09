@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-145601-3378-AliabadiSlowRecurrenceAsymptoticConstants",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed integer \\(m\\ge3\\), let \\(P_m=(m-1,m)\\), \\(Q_m=(m^2-1,m^2)\\) and \\(T_m=\\{P_m,Q_m\\}\\). For a recurrence pair \\((\\alpha,\\beta)\\), a walk starts from two arbitrary positive integers and satisfies \\(w_{k+2}=\\alpha w_{k+1}+\\beta w_k\\) for \\(k\\ge1\\). Write \\(s_{\\alpha,\\beta}(n)\\) for the largest index at which \\(n\\) appears in any such walk. The critical set \\(I_m=I_{T_m}(Q_m)\\) consists of the positive integers \\(n\\) such that \\(s_{Q_m}(n)\\ge s_{P_m}(n)\\). Let \\(D_m\\) be the set of values at indices \\(t+1\\), \\(t\\ge2\\), in the \\(Q_m\\)-walk starting from \\((1,1)\\).\n\nDoes \\(|I_m\\cap[1,x]|=C_m\\log x+o(\\log x)\\) hold with \\(C_m>0\\) as \\(x\\to+\\infty\\)? If so, determine \\(C_m\\) and describe the contribution of the non-distinguished initial pairs.\n\nThe formal target specifies the proposed constants as follows. Put \\(D=m^2+1\\) and \\(M=mD\\), with residues taken in \\(\\{0,\\ldots,M-1\\}\\).\n\\[\n(K_0,K_1,K_2,K_3)=((m+1)(1-m^2),\\,1-m^2,\\,D,\\,(m+1)^2),\n\\qquad\nW_r(m)=\\sum_{c=2}^{D}(c-1)\\mathbf{1}_{\\{m(K_rc\\bmod M)\\ge c(m+1)^2\\}}.\n\\]\n\\[\nC_m=\\frac{\\sum_{r=0}^3 W_r(m)}{8\\log m}, \\qquad\nC_m^{\\mathrm{dist}}=\n\\begin{cases}\n\\frac{3}{8\\log 3},&m=3,\\\\[2pt]\n\\frac{4}{8\\log m},&m\\ge4.\n\\end{cases}\n\\]\nIn addition to the full count, the target asks for \\(|(I_m\\setminus D_m)\\cap[1,x]|=(C_m-C_m^{\\mathrm{dist}})\\log x+o(\\log x)\\).",
+          "title": "Asymptotic constants for slow recurrences (Aliabadi, Question 6.2)",
+          "value": "The leading constant refines the logarithmic order of the critical set at the growth threshold. The count outside the distinguished sequence measures how much the other initial pairs contribute at that scale."
+        },
+        "zh": {
+          "statement": "对每个固定的整数 \\(m\\ge3\\)，令 \\(P_m=(m-1,m)\\)、\\(Q_m=(m^2-1,m^2)\\) 及 \\(T_m=\\{P_m,Q_m\\}\\)。给定递推系数对 \\((\\alpha,\\beta)\\)，从任意两个正整数出发，按 \\(w_{k+2}=\\alpha w_{k+1}+\\beta w_k\\)（\\(k\\ge1\\)）生成序列。记 \\(s_{\\alpha,\\beta}(n)\\) 为 \\(n\\) 在这类序列中能出现的最大下标。临界集 \\(I_m=I_{T_m}(Q_m)\\) 由满足 \\(s_{Q_m}(n)\\ge s_{P_m}(n)\\) 的正整数 \\(n\\) 组成。记 \\(D_m\\) 为以 \\((1,1)\\) 为初值的 \\(Q_m\\) 序列在下标 \\(t+1\\)（\\(t\\ge2\\)）处取到的所有值。\n\n当 \\(x\\to+\\infty\\) 时，是否存在 \\(C_m>0\\)，使得 \\(|I_m\\cap[1,x]|=C_m\\log x+o(\\log x)\\)？若存在，求 \\(C_m\\)，并描述非特选初值对的贡献。\n\n形式化目标采用如下候选系数。令 \\(D=m^2+1\\)、\\(M=mD\\)，余数取自 \\(\\{0,\\ldots,M-1\\}\\)。\n\\[\n(K_0,K_1,K_2,K_3)=((m+1)(1-m^2),\\,1-m^2,\\,D,\\,(m+1)^2),\n\\qquad\nW_r(m)=\\sum_{c=2}^{D}(c-1)\\mathbf{1}_{\\{m(K_rc\\bmod M)\\ge c(m+1)^2\\}}.\n\\]\n\\[\nC_m=\\frac{\\sum_{r=0}^3 W_r(m)}{8\\log m}, \\qquad\nC_m^{\\mathrm{dist}}=\n\\begin{cases}\n\\frac{3}{8\\log 3},&m=3,\\\\[2pt]\n\\frac{4}{8\\log m},&m\\ge4.\n\\end{cases}\n\\]\n形式化目标还要求 \\(|(I_m\\setminus D_m)\\cap[1,x]|=(C_m-C_m^{\\mathrm{dist}})\\log x+o(\\log x)\\)。",
+          "title": "慢递推的渐近常数（Aliabadi，问题 6.2）",
+          "value": "首项系数细化了增长率处于临界阈值时的对数计数阶。特选序列以外的计数刻画其余初值对在同一尺度上的贡献。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohsen Aliabadi"
+        ],
+        "locator": "arXiv:2611.05424v1, §6, Question 6.2 (Asymptotic constants), printed p. 12 (PDF p. 12). This records both the full leading coefficient and the contribution from non-distinguished initial pairs.",
+        "path": "README.md",
+        "prior_credit": "Aliabadi proved the logarithmic order in Theorem 1.3 and bounded the distinguished contribution in Corollary 5.2. The TrureTuring contributors give the full leading coefficient and separate the distinguished and remaining counts with bounded errors in AliabadiQ62.criticalSet_counts.",
+        "revision": "bbfdd8050e5158af78283f162753bd7920b57531",
+        "sha256": "c6e59389dc4d585baeb2007190314a4f8817e21e3a1d0c86ed70621d9a249457"
+      },
+      "state": "preparing",
+      "target_digest": "2e2b86401f8284cf48c182d07fbfaca09226244839c64934e571fa8da3123d38"
+    }
+  }
 }
