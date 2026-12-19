@@ -82,13 +82,13 @@ private theorem criticalSet_eq {m : ℕ} (hm : 3 ≤ m) :
     maxIndex_iff_of_attains (fun j => attains_iff_of_rep (fun t N ht => by
       simpa only [qValue_eq] using (AliabadiQ62.q_attains_iff (n := N) hm' ht)) j (n : ℤ))
   simp only [AliabadiSlowRecurrences.criticalSet, AliabadiQ62.criticalSet,
-    Set.mem_setOf_eq, hq, hp]
+    Set.mem_ofPred_eq, hq, hp]
 
 private theorem distinguishedValues_eq (m : ℕ) :
     AliabadiSlowRecurrences.distinguishedValues m =
       AliabadiQ62.distinguishedValues (AliabadiQ62.qNatural m) := by
   simp only [AliabadiSlowRecurrences.distinguishedValues, AliabadiQ62.distinguishedValues,
-    AliabadiQ62.qNatural, qValue_eq]
+    AliabadiQ62.qNatural, qValue_eq, Nat.cast_one]
 
 private theorem winnerWeight_eq (m : ℕ) (r : Fin 4) :
     AliabadiSlowRecurrences.winnerWeight m r = AliabadiQ62.winnerWeight m r := by
@@ -96,9 +96,11 @@ private theorem winnerWeight_eq (m : ℕ) (r : Fin 4) :
   apply Finset.sum_congr rfl
   intro c _
   have hw : AliabadiQ62.wins m r c ↔ AliabadiSlowRecurrences.wins m r c := Iff.rfl
-  by_cases h : AliabadiSlowRecurrences.wins m r c
-  · simp only [if_pos h, if_pos (hw.mpr h)]
-  · simp only [if_neg h, if_neg (fun h' => h (hw.mp h'))]
+  split_ifs with h₁ h₂ h₂
+  · rfl
+  · exact absurd (hw.mpr h₁) h₂
+  · exact absurd (hw.mp h₂) h₁
+  · rfl
 
 private theorem criticalCoefficient_eq (m : ℕ) :
     AliabadiSlowRecurrences.criticalCoefficient m = AliabadiQ62.criticalCoefficient m := by
@@ -115,9 +117,5 @@ private theorem otherCoefficient_eq (m : ℕ) :
 theorem wishpool_solution : wishpool_target_prop := by
   intro m hm
   obtain ⟨hfull, _, _, hother⟩ := AliabadiQ62.criticalSet_counts hm
-  constructor
-  · simpa only [criticalSet_eq hm, criticalCoefficient_eq,
-      AliabadiSlowRecurrences.window, AliabadiQ62.window] using hfull
-  · simpa only [criticalSet_eq hm, distinguishedValues_eq, otherCoefficient_eq,
-      AliabadiSlowRecurrences.window, AliabadiQ62.window] using
-        hother.trans_isLittleO Real.isLittleO_const_log_atTop
+  rw [criticalSet_eq hm, distinguishedValues_eq, criticalCoefficient_eq, otherCoefficient_eq]
+  exact ⟨hfull, hother.trans_isLittleO Real.isLittleO_const_log_atTop⟩
